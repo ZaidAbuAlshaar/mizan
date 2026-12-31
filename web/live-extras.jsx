@@ -45,6 +45,10 @@ function RealBadge({ lang, small }) {
     </span>
   );
 }
+/* numbers that come out of declared assumptions, not out of a measurement */
+function EstimateBadge({ lang, small }) {
+  return <span className="badge badge-demo" style={small ? { fontSize: 10, padding: "3px 7px" } : null}>{getT(lang).estimate}</span>;
+}
 function DataBadge({ lang, small }) {
   return window.MIZAN_DATA.__real ? <RealBadge lang={lang} small={small} /> : <DemoBadge lang={lang} small={small} />;
 }
@@ -66,11 +70,11 @@ function LiveMap({ lang, layers, onField, onBasin, mode = "national", nasaLayer,
       style: {
         version: 8,
         sources: {
-          osm: { type: "raster", tiles: ["https://tile.openstreetmap.org/{z}/{x}/{y}.png"], tileSize: 256, maxzoom: 19, attribution: "© OpenStreetMap contributors" },
+          base: { type: "raster", tiles: [new URL("data/base/", location.href).href + "{z}/{x}/{y}.jpg"], tileSize: 256, minzoom: 4, maxzoom: 8, bounds: [28.2, 26.6, 44.9, 37.4] },
         },
         layers: [
           { id: "bg", type: "background", paint: { "background-color": "#0A1628" } },
-          { id: "carto", type: "raster", source: "osm", paint: { "raster-opacity": 0.6, "raster-brightness-min": 0.95, "raster-brightness-max": 0, "raster-saturation": -0.6 } },
+          { id: "base", type: "raster", source: "base", paint: { "raster-opacity": 0.62, "raster-brightness-max": 0.72, "raster-saturation": -0.45 } },
         ],
       },
       center: mode === "basin" ? [36.85, 31.9] : [36.7, 31.45],
@@ -324,4 +328,4 @@ function SnapBeforeAfter({ lang, row }) {
   );
 }
 
-Object.assign(window, { LiveMap, NasaLayerPicker, RainPanel, YearImagery, SnapBeforeAfter, RealBadge, DataBadge, wvSnap, hlsYearUrl, latestDates });
+Object.assign(window, { LiveMap, NasaLayerPicker, RainPanel, YearImagery, SnapBeforeAfter, RealBadge, EstimateBadge, DataBadge, wvSnap, hlsYearUrl, latestDates });

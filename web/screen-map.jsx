@@ -30,7 +30,7 @@ function ScreenMap({ lang, onNav, loading }) {
               valueNode={<div className="stat-big" style={{ fontSize: 40, color: "var(--danger)" }}>{D(flagsCount, lang)}</div>} />
           </div>
           <div className="animate-rise" style={{ animationDelay: ".1s" }}>
-            <StatTile icon="drop" label={t.s1_m3} sub={t.s1_m3_sub} demo lang={lang}
+            <StatTile icon="drop" label={t.s1_m3} sub={t.s1_m3_sub} est lang={lang}
               valueNode={<div style={{ display: "flex", alignItems: "baseline", gap: 6 }}>
                 <span className="stat-big" style={{ fontSize: 38 }}>{D(m3Low, lang)}–{D(m3High, lang)}</span>
                 <span style={{ color: "var(--text-2)", fontWeight: 700, fontFamily: "var(--font-head)", fontSize: 14 }}>{lang === "ar" ? "مليون م³/سنة" : "M m³/yr"}</span>
@@ -47,7 +47,7 @@ function ScreenMap({ lang, onNav, loading }) {
 
         {/* stressed basins */}
         <div className="hud-panel animate-rise" style={{ animationDelay: ".2s", padding: 0 }}>
-          <div style={{ padding: "12px 14px", borderBottom: "1px solid var(--line)" }} className="eyebrow">{t.s1_basins_stressed}</div>
+          <div style={{ padding: "12px 14px", borderBottom: "1px solid var(--line)" }} className="eyebrow">{t.s1_basins_stressed} <DemoBadge lang={lang} small /></div>
           <div>
             {D2.basins.map((b, i) => {
               const g = window.GRADE[b.status === "critical" ? "critical" : "stressed"];

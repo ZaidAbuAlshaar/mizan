@@ -17,7 +17,7 @@ function BalanceLedger({ lang }) {
           <Icon name="scale" size={18} style={{ color: "var(--accent)" }} />
           <span style={{ fontFamily: "var(--font-head)", fontWeight: 800, fontSize: 17 }}>{t.ledger_title}</span>
         </div>
-        <DataBadge lang={lang} small />
+        <DemoBadge lang={lang} small />
       </div>
       <div style={{ fontSize: 11.5, color: "var(--text-3)", marginBottom: 6 }}>{t.ledger_eq}</div>
 
@@ -177,7 +177,6 @@ function ScreenBasin({ lang, onNav }) {
                 <Legend color="var(--danger)" pulse>{t.grace_threshold}</Legend>
                 <Legend color="var(--text-3)" hatch>{t.grace_gap}</Legend>
                 <div style={{ flex: 1 }} />
-                <OverlayToggle on={ov.irrigated} color="var(--healthy)" onClick={() => setOv(s => ({ ...s, irrigated: !s.irrigated }))}>{t.irrigated_overlay}</OverlayToggle>
                 <OverlayToggle on={ov.da} color="var(--info)" onClick={() => setOv(s => ({ ...s, da: !s.da }))}>{t.grace_da}</OverlayToggle>
               </div>
             </div>

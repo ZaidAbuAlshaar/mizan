@@ -140,7 +140,7 @@
     { id:"l89", name:"Landsat 8/9",    role_ar:"تدقيق + عمق تاريخي", role_en:"Validation + historical depth", tier:"A" },
     { id:"hls", name:"HLS v2",         role_ar:"سلسلة زمنية موحّدة", role_en:"Harmonized time series", tier:"A" },
     { id:"mod", name:"MODIS NDVI/ET",  role_ar:"الاتجاه + تقدير م³", role_en:"Trend + m³ estimate", tier:"A" },
-    { id:"gr",  name:"GRACE + GRACE-FO mascon", role_ar:"الميزان الإقليمي · 2002→2024", role_en:"Regional balance · 2002→2024", tier:"A" },
+    { id:"gr",  name:"GRACE + GRACE-FO mascon", role_ar:"الميزان الإقليمي · 2002→2022", role_en:"Regional balance · 2002→2022", tier:"A" },
     { id:"gld", name:"GLDAS G025 / DA1D", role_ar:"خريطة جوفية مشتقّة من الجاذبية", role_en:"Gravity-derived groundwater map", tier:"B" },
     { id:"smap",name:"SMAP L4",        role_ar:"تمييز بعلي/مروي", role_en:"Rain-fed vs irrigated", tier:"A" },
     { id:"chp", name:"CHIRPS",         role_ar:"شاهد النفي المطري", role_en:"Rainfall null-test", tier:"A" },
@@ -169,8 +169,8 @@
       en:"Licence data unavailable → Tier A/B/C strategy; any mock layer marked “demo data”." },
     { ar:"زمن GRACE شهري + فجوة 2017–2018 تُظهَر بشفافية.",
       en:"GRACE cadence is monthly + the 2017–2018 gap is shown transparently." },
-    { ar:"حساسية سياسية → أداة دعم قرار للوزارة، لا «وشاية»، ولا تُعرّف أفراداً.",
-      en:"Politically sensitive → a ministry decision-support tool, not an informant; never identifies individuals." },
+    { ar:"حساسية سياسية → مصمّم كأداة دعم قرار، لا «وشاية»، ولا تُعرّف أفراداً.",
+      en:"Politically sensitive → designed as a decision-support tool, not an informant; never identifies individuals." },
   ];
 
   window.MIZAN_DATA = { basins, queue, fields, ndvi, grace, graceForecast, graceThreshold, impact, ledger, datasets, refs, limits };

@@ -15,7 +15,7 @@ function ImpactCard({ icon, label, data, unit, assume, lang, accent, delay }) {
           <span style={{ color: accent, display: "flex" }}><Icon name={icon} size={18} /></span>
           <span className="eyebrow" style={{ color: "var(--text-2)", fontSize: 12 }}>{label}</span>
         </span>
-        <DataBadge lang={lang} small />
+        <EstimateBadge lang={lang} small />
       </div>
 
       {/* big range */}
@@ -72,7 +72,7 @@ function ScreenImpact({ lang, onNav }) {
             <h1 style={{ margin: 0, fontFamily: "var(--font-head)", fontSize: 26, fontWeight: 800 }}>{t.s4_title}</h1>
             <p style={{ margin: "8px 0 0", color: "var(--text-2)", fontSize: 14, maxWidth: 720, lineHeight: 1.5 }}>{t.s4_sub}</p>
           </div>
-          <DataBadge lang={lang} />
+          <EstimateBadge lang={lang} />
         </div>
 
         {/* three big cards */}

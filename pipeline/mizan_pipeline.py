@@ -8,6 +8,7 @@ Data sources (all public, no auth):
 Outputs -> ../web/data/*.json|geojson  (all with provenance)
 Rules: positioning = "candidate for inspection" only; numbers traceable; no invented data.
 """
+import calendar
 import json, math, os, sys, time, datetime
 import numpy as np
 import requests
@@ -180,12 +181,12 @@ pw = requests.get(
             "latitude": c_lat, "start": 2016, "end": YEAR_NOW, "format": "JSON"},
     timeout=120).json()
 prec = pw["properties"]["parameter"]["PRECTOTCORR"]
-rain = [{"ym": k, "mm": (None if v is None or v < -990 else round(v, 1))}
+rain = [{"ym": k, "mm": (None if v is None or v < -990 else round(v * calendar.monthrange(int(k[:4]), int(k[4:]))[1], 1))}  # POWER gives mm per day
         for k, v in sorted(prec.items()) if not k.endswith("13")]
 summer_now = sum((r["mm"] or 0) for r in rain if r["ym"][:4] == str(YEAR_NOW) and r["ym"][4:] in ("06","07","08"))
 log(f"  Azraq Jun-Aug {YEAR_NOW} rainfall = {summer_now:.1f} mm (NASA POWER)")
 json.dump({
-    "source": "NASA POWER API (PRECTOTCORR, monthly)",
+    "source": "NASA POWER API (PRECTOTCORR, monthly)", "unit": "mm per month (NASA POWER gives mm per day)",
     "url": "https://power.larc.nasa.gov/",
     "point": {"lon": c_lon, "lat": c_lat},
     "summer_sum_mm": {str(YEAR_NOW): round(summer_now, 1)},

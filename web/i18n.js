@@ -20,7 +20,7 @@
       brand: "ميزان", brandSub: "نظام رصد المياه الجوفية · وزارة المياه والري",
       search: "ابحث عن حوض، رقعة، أو إحداثي…",
       live: "مباشر",
-      demoData: "بيانات تجريبية",
+      demoData: "بيانات تجريبية", estimate: "تقدير بافتراضات",
       regionalSignal: "إشارة إقليمية ~٣٠٠كم",
       demoPath: "مسار الديمو", next: "التالي", prev: "السابق", step: "خطوة",
 
@@ -96,7 +96,7 @@
       s2_title: "ملف الحوض — الأزرق",
       s2_sub: "الميزان المائي الإقليمي وآلة الزمن",
       grace_title: "منحنى GRACE للمنطقة الشرقية / الأردن",
-      grace_sub: "شذوذ مخزون المياه الكلّي (TWS) · 2002→2024",
+      grace_sub: "شذوذ مخزون المياه الكلّي (TWS) · 2002→2022",
       grace_forecast: "خط التنبّؤ",
       grace_threshold: "نافذة العتبة الحرجة",
       grace_gap: "فجوة GRACE 2017–2018",
@@ -123,7 +123,7 @@
       mc_input: "المُدخل", mc_input_v: "سلاسل أطياف متعدّدة + جاذبية + رطوبة تربة",
       mc_output: "المُخرج", mc_output_v: "درجة أولوية للرقعة (0–100) + نطاق م³",
       mc_notfor: "ليس لـ", mc_notfor_v: "تحديد أفراد · إثبات قانوني · ادعاء حقلي من GRACE",
-      mc_human: "الإشراف", mc_human_v: "مفتّش الوزارة يؤكّد أو يُبرّئ كل رقعة",
+      mc_human: "الإشراف", mc_human_v: "مصمّم ليقرّر المفتّش بكل رقعة، والنظام ما بيقرّر",
       role: "الدور", dataset: "الداتاست",
 
       // misc
@@ -137,7 +137,7 @@
       brand: "MIZAN", brandSub: "Groundwater watch · Ministry of Water & Irrigation",
       search: "Search a basin, patch, or coordinate…",
       live: "LIVE",
-      demoData: "demo data",
+      demoData: "demo data", estimate: "estimate",
       regionalSignal: "Regional signal ~300 km",
       demoPath: "Demo path", next: "Next", prev: "Back", step: "Step",
 
@@ -209,7 +209,7 @@
       s2_title: "Basin file — Azraq",
       s2_sub: "Regional water balance & time machine",
       grace_title: "GRACE curve — Eastern region / Jordan",
-      grace_sub: "Total water storage (TWS) anomaly · 2002→2024",
+      grace_sub: "Total water storage (TWS) anomaly · 2002→2022",
       grace_forecast: "Forecast",
       grace_threshold: "Critical-threshold window",
       grace_gap: "GRACE gap 2017–2018",
@@ -235,7 +235,7 @@
       mc_input: "Input", mc_input_v: "Multispectral series + gravity + soil moisture",
       mc_output: "Output", mc_output_v: "Patch priority score (0–100) + m³ range",
       mc_notfor: "Not for", mc_notfor_v: "Identifying individuals · legal proof · field claims from GRACE",
-      mc_human: "Oversight", mc_human_v: "A ministry inspector confirms or clears every patch",
+      mc_human: "Oversight", mc_human_v: "Designed so an inspector decides on every patch, never the system",
       role: "Role", dataset: "Dataset",
 
       assumptionsLine: "stated assumptions",

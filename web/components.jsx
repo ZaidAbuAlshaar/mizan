@@ -172,7 +172,7 @@ function RangeNumber({ low, high, unit, lang, size = 46, accent }) {
 }
 
 /* ---------------- Sidebar stat tile ---------------- */
-function StatTile({ icon, label, sub, value, valueNode, accent, demo, lang, big }) {
+function StatTile({ icon, label, sub, value, valueNode, accent, demo, lang, big, est }) {
   return (
     <div className="hud-panel" style={{ padding: "14px 15px", background: "rgba(17,24,39,.6)" }}>
       <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 8, marginBottom: 8 }}>
@@ -180,7 +180,7 @@ function StatTile({ icon, label, sub, value, valueNode, accent, demo, lang, big 
           {icon && <span style={{ color: accent || "var(--accent)", display: "flex" }}><Icon name={icon} size={15} /></span>}
           <span className="eyebrow" style={{ color: "var(--text-2)" }}>{label}</span>
         </div>
-        {demo && <DataBadge lang={lang} small />}
+        {demo && <DataBadge lang={lang} small />}{est && <EstimateBadge lang={lang} small />}
       </div>
       {valueNode || (
         <div className="stat-big" style={{ fontSize: big ? 38 : 30, color: accent || "var(--text)" }}>{value}</div>

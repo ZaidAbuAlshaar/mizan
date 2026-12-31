@@ -2,7 +2,7 @@
    MIZAN — App shell: header, nav, demo path, language flip, tweaks
    ============================================================ */
 
-const BASE_STATUS = { 1: "new", 2: "new", 3: "inspecting" };
+const BASE_STATUS = { 1: "new", 2: "new", 3: "new" };
 
 const DEMO = [
   { screen: "map",    sel: null, ev: false, st: BASE_STATUS, cap_ar: "الخريطة الوطنية", cap_en: "National map" },
