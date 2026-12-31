@@ -65,11 +65,11 @@ function LiveMap({ lang, layers, onField, onBasin, mode = "national", nasaLayer,
       style: {
         version: 8,
         sources: {
-          carto: { type: "raster", tiles: ["https://basemaps.cartocdn.com/dark_all/{z}/{x}/{y}@2x.png"], tileSize: 256, attribution: "© OSM © CARTO" },
+          osm: { type: "raster", tiles: ["https://tile.openstreetmap.org/{z}/{x}/{y}.png"], tileSize: 256, maxzoom: 19, attribution: "© OpenStreetMap contributors" },
         },
         layers: [
           { id: "bg", type: "background", paint: { "background-color": "#0A1628" } },
-          { id: "carto", type: "raster", source: "carto", paint: { "raster-opacity": 0.85 } },
+          { id: "carto", type: "raster", source: "osm", paint: { "raster-opacity": 0.6, "raster-brightness-min": 0.95, "raster-brightness-max": 0, "raster-saturation": -0.6 } },
         ],
       },
       center: mode === "basin" ? [36.85, 31.9] : [36.7, 31.45],
