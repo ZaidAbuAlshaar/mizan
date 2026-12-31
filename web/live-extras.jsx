@@ -16,9 +16,9 @@ function gibsTiles(k, date) {
 function dstr(d) { return d.toISOString().slice(0, 10); }
 function latestDates() {
   const now = new Date(Date.now() - 2 * 864e5);                  // truecolor: 2 days back
-  const jan1 = new Date(Date.UTC(now.getUTCFullYear(), 0, 1));
-  const doy = Math.floor((now - jan1) / 864e5);
-  const p = new Date(jan1.getTime() + (Math.floor((doy - 8) / 8) * 8) * 864e5); // ndvi 8-day period start
+  // NDVI comes in 8-day periods that restart every 1 January and are published weeks later: go 32 days back
+  const back = new Date(Date.now() - 32 * 864e5), jan1 = Date.UTC(back.getUTCFullYear(), 0, 1);
+  const p = new Date(jan1 + Math.floor((back - jan1) / (8 * 864e5)) * 8 * 864e5);
   return { truecolor: dstr(now), ndvi: dstr(p), grace: "2024-06-16" };
 }
 function wvSnap({ layers, time, bbox, w = 760, h = 520 }) {
@@ -26,10 +26,11 @@ function wvSnap({ layers, time, bbox, w = 760, h = 520 }) {
     + `&TIME=${time}&BBOX=${bbox.join(",")}&CRS=EPSG:4326&LAYERS=${layers}`
     + `&FORMAT=image/jpeg&WIDTH=${w}&HEIGHT=${h}`;
 }
-/* real summer imagery for a given year (HLS 30 m; L30 pre-2018, S30 after) */
+/* real August imagery of Azraq, NASA HLS 30 m: the clear pass nearest 15 August of each year */
+const HLS_DAYS = {2016: ["2016-08-22", "L30"], 2017: ["2017-08-09", "L30"], 2018: ["2018-08-16", "S30"], 2019: ["2019-08-16", "S30"], 2020: ["2020-08-15", "S30"], 2021: ["2021-08-20", "L30"], 2022: ["2022-08-15", "S30"], 2023: ["2023-08-15", "S30"], 2024: ["2024-08-14", "S30"], 2025: ["2025-08-14", "S30"]};
 function hlsYearUrl(year, bbox, w, h) {
-  const layer = year <= 2017 ? "HLS_L30_Nadir_BRDF_Adjusted_Reflectance" : "HLS_S30_Nadir_BRDF_Adjusted_Reflectance";
-  return wvSnap({ layers: layer, time: `${year}-08-15`, bbox, w, h });
+  const [time, sensor] = HLS_DAYS[year];
+  return wvSnap({ layers: `HLS_${sensor}_Nadir_BRDF_Adjusted_Reflectance`, time, bbox, w, h });
 }
 
 /* ---------------- Data badge (REAL vs demo) ---------------- */
@@ -265,12 +266,12 @@ function RainPanel({ lang }) {
 }
 
 /* ---------------- Real-imagery year stack (time machine core) ---------------- */
-function YearImagery({ year, bbox, w = 800, h = 450 }) {
+function YearImagery({ year }) {
   const years = [2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025];
   return (
     <div style={{ position: "absolute", inset: 0, background: "#0A1020" }}>
       {years.map(y => (
-        <img key={y} src={hlsYearUrl(y, bbox, w, h)} alt={"" + y} loading="lazy"
+        <img key={y} src={`data/years/${y}.jpg`} alt={"" + y}
           style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover",
             opacity: y === year ? 1 : 0, transition: "opacity .45s ease" }} />
       ))}

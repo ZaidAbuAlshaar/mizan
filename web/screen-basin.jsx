@@ -114,7 +114,7 @@ function TimeMachine({ lang }) {
 
       {/* scene — REAL HLS imagery of the Azraq core, per year */}
       <div style={{ position: "relative", aspectRatio: "16/9", borderRadius: "var(--r-md)", overflow: "hidden", border: "1px solid var(--line)", direction: "ltr" }}>
-        <YearImagery year={Math.min(year, 2025)} bbox={[31.70, 36.55, 32.10, 37.15]} />
+        <YearImagery year={Math.min(year, 2025)} />
         {/* year badge */}
         <div style={{ position: "absolute", top: 10, insetInlineStart: 10, fontFamily: "var(--font-num)", fontWeight: 800, fontSize: 22, color: "#fff", background: "rgba(7,16,31,.7)", padding: "4px 12px", borderRadius: 8, border: "1px solid var(--line-strong)" }} className="num">{Math.min(year, 2025)}</div>
         <div style={{ position: "absolute", bottom: 10, insetInlineStart: 10, fontSize: 10.5, color: "#cbd5e1", background: "rgba(7,16,31,.7)", padding: "3px 9px", borderRadius: 999, border: "1px solid var(--line-strong)" }}>{t.tm_real}</div>
