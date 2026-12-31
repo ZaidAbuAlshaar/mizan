@@ -100,7 +100,7 @@ function ScreenImpact({ lang, onNav }) {
         </div>
 
         <div style={{ marginTop: 16, textAlign: "center", fontSize: 11.5, color: "var(--text-3)" }}>
-          potential recoverable under stated assumptions · {t.assumptionsLine}
+          {lang === "ar" ? "كميات ممكن استرجاعها حسب الافتراضات المذكورة" : "Potential recoverable under stated assumptions"} · {t.assumptionsLine}
         </div>
       </div>
     </div>

@@ -54,7 +54,7 @@ function ScreenQueue({ lang, loading, selectedRank, evidenceOpen, statuses, onSe
 
         {loading ? <QueueSkeleton /> : (
           <div className="hud-panel" style={{ padding: 0, overflow: "hidden" }}>
-            <table className="tabular" style={{ fontSize: 13.5 }}>
+            <table className="tabular queue" style={{ fontSize: 13.5 }}>
               <thead>
                 <tr style={{ background: "rgba(31,41,55,.6)" }}>
                   {cols.map(c => (

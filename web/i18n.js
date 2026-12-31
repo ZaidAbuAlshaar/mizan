@@ -3,16 +3,9 @@
    ar = Arabic (RTL, default) · en = English (LTR)
    ============================================================ */
 (function () {
-  const AR_DIGITS = "٠١٢٣٤٥٦٧٨٩";
-  // Arabic-Indic numerals for NARRATIVE text only.
-  function toAr(str) {
-    return String(str).replace(/[0-9]/g, d => AR_DIGITS[+d]);
-  }
-  // pick numerals by context: data (tables/charts/GPS) stays Latin always.
-  function digits(str, lang, data) {
-    if (data) return String(str);            // data → Latin always
-    return lang === "ar" ? toAr(str) : String(str);
-  }
+  // Western digits everywhere, in both languages.
+  function toAr(str) { return String(str); }
+  function digits(str) { return String(str); }
 
   const T = {
     ar: {
@@ -21,7 +14,7 @@
       search: "ابحث عن حوض، رقعة، أو إحداثي…",
       live: "مباشر",
       demoData: "بيانات تجريبية", estimate: "تقدير بافتراضات",
-      regionalSignal: "إشارة إقليمية ~٣٠٠كم",
+      regionalSignal: "إشارة إقليمية ~300كم",
       demoPath: "مسار الديمو", next: "التالي", prev: "السابق", step: "خطوة",
 
       nav: {
@@ -31,7 +24,7 @@
         basin: "تفاصيل الحوض",
         method: "المنهجية",
       },
-      navNum: { map:"٠١", queue:"٠٢", impact:"٠٣", basin:"٠٤", method:"٠٥" },
+      navNum: { map:"01", queue:"02", impact:"03", basin:"04", method:"05" },
 
       // Screen 1
       s1_title: "الخريطة الوطنية — صحّة الأحواض",
@@ -45,7 +38,7 @@
       s1_m3: "م³ مقدّرة / سنة",
       s1_m3_sub: "نطاق تحت افتراضات معلنة",
       s1_update: "آخر تحديث",
-      s1_update_val: "قبل ٣ أيام",
+      s1_update_val: "قبل 3 أيام",
       s1_update_src: "Sentinel-2",
       s1_basins_stressed: "الأحواض المُجهَدة",
       s1_pumping: "نسبة السحب",
@@ -68,25 +61,25 @@
       ev_ndvi: "منحنى NDVI للرقعة",
       ev_ndvi_sub: "ثبات الغطاء النباتي صيفاً (مؤشّر ريّ جوفي)",
       ev_beforeafter: "سحّاب قبل / بعد",
-      ev_before: "٢٠١٦ · صحراء", ev_after: "٢٠٢٦ · دوائر خضراء",
+      ev_before: "2016 · صحراء", ev_after: "2026 · دوائر خضراء",
       ev_score: "تفصيل مكوّنات الدرجة",
       ev_updateStatus: "تحديث الحالة",
       ev_human: "قرار بشري — human in the loop",
-      ev_drop_before: "أفلِت صورة قمر صناعي ٢٠١٦ (قبل)",
-      ev_drop_after: "أفلِت صورة قمر صناعي ٢٠٢٦ (بعد)",
+      ev_drop_before: "أفلِت صورة قمر صناعي 2016 (قبل)",
+      ev_drop_after: "أفلِت صورة قمر صناعي 2026 (بعد)",
       of: "من",
       points: "نقطة",
 
       // Screen 4
       s4_title: "عدّاد الأثر الوطني",
-      s4_sub: "تقديرات كنطاقات — لا عدّادات حيّة. potential recoverable under stated assumptions",
+      s4_sub: "تقديرات كنطاقات — لا عدّادات حيّة. كميات ممكن استرجاعها حسب الافتراضات المذكورة",
       s4_m3: "م³ قابلة للاسترجاع",
       s4_people: "مكافئ الأشخاص",
       s4_dollars: "مكافئ الدولارات",
       conservative: "متحفّظ", mid: "متوسط", high: "مرتفع",
-      assume_m3: "افتراض: استرجاع ٦٠–٨٠٪ من الرقع المؤكَّدة عبر إنفاذ تدريجي.",
-      assume_people: "افتراض: ١ مليون م³ ≈ ~٣٬٧٣٠ شخصاً لسنة (معادلة الوزارة).",
-      assume_dollars: "افتراض: كلفة بديل التحلية ٠٫٦٠–٠٫٩٠ دولار/م³.",
+      assume_m3: "افتراض: استرجاع 60–80٪ من الرقع المؤكَّدة عبر إنفاذ تدريجي.",
+      assume_people: "افتراض: 1 مليون م³ ≈ ~3,730 شخصاً لسنة (معادلة الوزارة).",
+      assume_dollars: "افتراض: كلفة بديل التحلية 0.60–0.90 دولار/م³.",
       s4_compare: "مقارنة مع الناقل الوطني",
       s4_carrier: "الناقل الوطني (ديسي)",
       s4_recovered: "المسترجَع المقدّر",
@@ -102,10 +95,10 @@
       grace_gap: "فجوة GRACE 2017–2018",
       grace_observed: "مقيس",
       timemachine: "آلة الزمن",
-      tm_2016: "٢٠١٦", tm_2026: "٢٠٢٦",
+      tm_2016: "2016", tm_2026: "2026",
       ledger_title: "دفتر الميزان",
-      ledger_pan1: "كفّة ١",
-      ledger_pan2: "كفّة ٢",
+      ledger_pan1: "كفّة 1",
+      ledger_pan2: "كفّة 2",
       ledger_deficit: "العجز المجهول",
       ledger_eq: "فقد مقيس − (مرخَّص + تغذية + ET) = عجز مجهول",
       irrigated_overlay: "تراكب الهكتارات المرويّة",

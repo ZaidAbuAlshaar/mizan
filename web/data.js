@@ -124,7 +124,7 @@
     m3: { conservative: 150, mid: 200, high: 250, unit_ar: "مليون م³/سنة", unit_en: "M m³/yr" },
     people: { conservative: 560, mid: 746, high: 933, unit_ar: "ألف شخص·سنة", unit_en: "k person-yr" },
     dollars: { conservative: 90, mid: 140, high: 190, unit_ar: "مليون دولار/سنة", unit_en: "M USD/yr" },
-    carrier: { value: 300, unit_ar: "مليون م³/سنة", unit_en: "M m³/yr", cost_ar: "مشروع ٦ مليارات دولار", cost_en: "$6 billion project" },
+    carrier: { value: 300, unit_ar: "مليون م³/سنة", unit_en: "M m³/yr", cost_ar: "مشروع 6 مليارات دولار", cost_en: "$6 billion project" },
   };
 
   // ---- Balance ledger (basin) ----
@@ -161,7 +161,7 @@
 
   // ---- Limits (honesty as a weapon) ----
   const limits = [
-    { ar:"GRACE خشن ~٣٠٠كم — ماكرو فقط، لا ادعاء حقلي من الجاذبية.",
+    { ar:"GRACE خشن ~300كم — ماكرو فقط، لا ادعاء حقلي من الجاذبية.",
       en:"GRACE is coarse ~300 km — macro only; no field-level claim from gravity." },
     { ar:"إيجابيات كاذبة محتملة → مرشّحات لا اتهامات + human-in-the-loop.",
       en:"Possible false positives → candidates not accusations + human-in-the-loop." },
