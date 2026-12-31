@@ -6,7 +6,7 @@
 
 const GIBS = {
   truecolor: { id: "VIIRS_SNPP_CorrectedReflectance_TrueColor", level: 9, ext: "jpg" },
-  ndvi:      { id: "MODIS_Terra_NDVI_8Day", level: 8, ext: "png" },
+  ndvi:      { id: "MODIS_Terra_NDVI_8Day", level: 9, ext: "png" },
   grace:     { id: "GRACE_Tellus_Liquid_Water_Equivalent_Thickness_Mascon_CRI", level: 6, ext: "png" },
 };
 function gibsTiles(k, date) {
